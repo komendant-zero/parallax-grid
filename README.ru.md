@@ -1,5 +1,8 @@
 # Parallax Grid
 
+[![CI](https://github.com/komendant-zero/parallax-grid/actions/workflows/ci.yml/badge.svg)](https://github.com/komendant-zero/parallax-grid/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Превратите видеокарту каждого ПК в одну открытую AI-сеть.**
 
 Parallax Grid — self-hosted веб-приложение с агентным чатом в стиле Antigravity поверх
@@ -56,7 +59,7 @@ Parallax Grid — этот слой.
 Нужен Node.js **20+** и современный браузер. Parallax для демо не обязателен.
 
 ```bash
-git clone https://github.com/<you>/parallax-grid.git
+git clone https://github.com/komendant-zero/parallax-grid.git
 cd parallax-grid
 cp .env.example .env
 npm start

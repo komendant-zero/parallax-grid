@@ -1,5 +1,8 @@
 # Parallax Grid
 
+[![CI](https://github.com/komendant-zero/parallax-grid/actions/workflows/ci.yml/badge.svg)](https://github.com/komendant-zero/parallax-grid/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Turn every PC's GPU into one open AI network.**
 
 Parallax Grid is a self-hosted web app that puts an Antigravity-style agent chat in front of
@@ -55,7 +58,7 @@ Parallax Grid is that layer.
 Requirements: Node.js **20+**, a modern browser. Parallax is optional for the demo.
 
 ```bash
-git clone https://github.com/<you>/parallax-grid.git
+git clone https://github.com/komendant-zero/parallax-grid.git
 cd parallax-grid
 cp .env.example .env
 npm start
