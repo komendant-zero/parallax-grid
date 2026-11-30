@@ -207,6 +207,11 @@ npm run check    # проверка синтаксиса
 экспорт/импорт устройства, права MCP по серверам, роутинг моделей по VRAM и публичный
 API лидерборда.
 
+## План роста
+
+План запуска, работы с сообществом и набора нод — в
+[docs/GROWTH.ru.md](docs/GROWTH.ru.md) ([English](docs/GROWTH.md)).
+
 ## Участие
 
 Issues и pull requests приветствуются. Прочитайте [CONTRIBUTING.md](CONTRIBUTING.md) и

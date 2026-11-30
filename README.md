@@ -207,6 +207,11 @@ See [docs/ROADMAP.md](docs/ROADMAP.md). Near-term: signed node attestations, per
 export/import, MCP tool permissions per server, model routing by VRAM, and a public
 leaderboard API.
 
+## Growth
+
+The launch, community and node-recruitment plan is in [docs/GROWTH.md](docs/GROWTH.md)
+([на русском](docs/GROWTH.ru.md)).
+
 ## Contributing
 
 Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and
