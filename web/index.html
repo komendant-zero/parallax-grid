@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parallax Grid — ваша видеокарта как часть общего интеллекта</title>
+    <meta
+      name="description"
+      content="Открытая сеть персональных GPU. Один клик превращает ПК в ноду, чат с агентами и MCP работает в браузере, а за аптайм начисляются кредиты."
+    />
+    <meta name="theme-color" content="#07080a" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/base.css" />
+    <link rel="stylesheet" href="/landing.css" />
+  </head>
+  <body class="landing">
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/">
+          <img src="/assets/favicon.svg" alt="" width="26" height="26" />
+          <span>PARALLAX <b>GRID</b></span>
+        </a>
+        <nav class="nav-links" aria-label="Основная навигация">
+          <a href="#how">Как это работает</a>
+          <a href="#economy">Кредиты</a>
+          <a href="#agents">Агенты и MCP</a>
+          <a href="#privacy">Приватность</a>
+        </nav>
+        <div class="nav-right">
+          <a class="nav-gh" href="https://github.com/GradientHQ/parallax" target="_blank" rel="noopener">
+            <span data-icon="github"></span><span>Parallax</span>
+          </a>
+          <a class="btn btn-sm" href="/app">Открыть чат <span data-icon="arrow"></span></a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <section class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow"><i class="dot"></i> открытая сеть персональных GPU</span>
+            <h1>Ваша видеокарта —<br /><em>часть общего мозга.</em></h1>
+            <p>
+              Parallax Grid собирает обычные ПК в одну распределённую AI-сеть. Один клик делает ваш GPU
+              нодой, а чат с агентами и MCP работает прямо в браузере. За аптайм начисляются кредиты —
+              собственный инференс становится почти бесплатным.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="/app?join=1">
+                <span data-icon="bolt"></span> Стать нодой
+              </a>
+              <a class="btn btn-lg" href="/app">Открыть чат <span data-icon="arrow"></span></a>
+            </div>
+            <div class="hero-note">
+              <span><span data-icon="check"></span> Parallax внутри</span>
+              <span><span data-icon="shield"></span> без email и пароля</span>
+              <span><span data-icon="grid"></span> MIT / self-hosted</span>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <canvas id="netCanvas"></canvas>
+            <div class="orbit-label"><i class="dot" style="background: var(--acid)"></i> grid · live topology</div>
+            <div class="float-card fc-node">
+              <div class="fc-label"><span>node · 0x7f3a</span><span class="acid">online</span></div>
+              <div class="gpu">NVIDIA RTX 4070</div>
+              <div class="sub">12 GB · shard 14–28 · 31 tok/s</div>
+            </div>
+            <div class="float-card fc-earn">
+              <div class="fc-label"><span>начисление</span><span>uptime</span></div>
+              <div class="amount">+3.00 <span style="font-size: 11px; color: var(--muted)">GC/мин</span></div>
+              <div class="sub">−95% на собственный инференс</div>
+            </div>
+            <div class="float-card fc-chat">
+              <div class="avatar">PG</div>
+              <div class="txt">«Кинь два кубика и посчитай 17×23»</div>
+              <div class="tag">MCP · ok</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="wrap">
+        <section class="stats-strip" aria-label="Статистика сети">
+          <div class="stat">
+            <div class="k">нод в сети</div>
+            <div class="v acid" id="statNodes">0</div>
+          </div>
+          <div class="stat">
+            <div class="k">токенов сгенерировано</div>
+            <div class="v" id="statTokens">0</div>
+          </div>
+          <div class="stat">
+            <div class="k">токенов обслужено сетью</div>
+            <div class="v" id="statServed">0</div>
+          </div>
+          <div class="stat">
+            <div class="k">диалогов</div>
+            <div class="v" id="statChats">0</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="wrap">
+        <section class="section" id="how">
+          <div class="section-head">
+            <div class="section-tag"><span data-icon="bolt"></span> подключение</div>
+            <h2>Одна кнопка. <em>Ноль конфигов.</em></h2>
+            <p>
+              Ни Docker, ни YAML, ни танцев с портами. Grid сам находит GPU, запускает
+              <code>parallax join</code> и держит heartbeat. Если CLI ещё нет — включится честная демо-нода.
+            </p>
+          </div>
+          <div class="steps">
+            <article class="step-card reveal">
+              <div class="step-num">01 / INSTALL</div>
+              <div class="step-icon" data-icon="cpu"></div>
+              <h3>Запустите Parallax</h3>
+              <p>
+                Установите Parallax и поднимите планировщик: <code>parallax run</code>. Он отдаёт
+                OpenAI-совместимый API на порту 3001.
+              </p>
+            </article>
+            <article class="step-card reveal">
+              <div class="step-num">02 / JOIN</div>
+              <div class="step-icon" data-icon="bolt"></div>
+              <h3>Нажмите «Стать нодой»</h3>
+              <p>
+                Вставьте scheduler ID один раз. Grid выполнит join за вас, покажет телеметрию GPU и
+                начнёт начислять кредиты за каждый час в сети.
+              </p>
+            </article>
+            <article class="step-card reveal">
+              <div class="step-num">03 / EARN</div>
+              <div class="step-icon" data-icon="wallet"></div>
+              <h3>Тратьте почти бесплатно</h3>
+              <p>
+                Пока нода активна, ваш инференс стоит 5% от обычной цены. Кредиты копятся и не сгорают,
+                а дневной лимит защищает сеть от фарма.
+              </p>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <div class="wrap">
+        <section class="section" id="economy" style="padding-top: 20px">
+          <div class="section-head">
+            <div class="section-tag"><span data-icon="wallet"></span> экономика вклада</div>
+            <h2>Кредиты, которые <em>не надо покупать.</em></h2>
+            <p>
+              Grid Credits — не валюта и не инвестиция. Это прозрачный учёт вычислений: сеть платит вам за
+              GPU-время, а вы платите ей за токены. Никаких фиатных депозитов и скрытых подписок.
+            </p>
+          </div>
+          <div class="economy-grid">
+            <div class="economy-card discount-card reveal">
+              <div>
+                <div class="discount-big">−95<small>%</small></div>
+                <h3>на инференс, пока нода в сети</h3>
+                <p>
+                  Обычная цена — 1 GC за 1K токенов ответа. С активной нодой — 0.05 GC. Аптайм приносит
+                  +3 GC в минуту, поэтому баланс растёт, даже когда вы просто болтаете с моделью.
+                </p>
+              </div>
+              <div class="discount-foot">
+                <span data-icon="bolt"></span> 3 GC/мин · до 720 GC/день · без фиата
+              </div>
+            </div>
+            <div class="economy-card reveal">
+              <table class="rates">
+                <tbody>
+                  <tr class="rates-head"><td>действие</td><td>в кредитах</td></tr>
+                  <tr><td>Ответ модели, нода выключена</td><td>1 GC / 1K токенов</td></tr>
+                  <tr><td>Ответ модели, нода активна</td><td><b>0.05 GC / 1K</b></td></tr>
+                  <tr><td>Аптайм ноды</td><td><span class="plus">+3 GC</span> / мин</td></tr>
+                  <tr><td>Приглашённый друг</td><td><span class="plus">+750 GC</span> вам</td></tr>
+                  <tr><td>Бонус новому устройству</td><td><span class="plus">+240 GC</span></td></tr>
+                  <tr><td>Демо-MCP и встроенные инструменты</td><td>0 GC</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="wrap">
+        <section class="section" id="agents" style="padding-top: 20px">
+          <div class="agent-wrap">
+            <div>
+              <div class="section-head">
+                <div class="section-tag"><span data-icon="spark"></span> агенты + mcp</div>
+                <h2>Агент <em>с руками.</em></h2>
+                <p>
+                  Модель не просто отвечает: она вызывает инструменты, показывает каждый шаг и сохраняет
+                  результат в артефакты. MCP-серверы подключаются через stdio JSON-RPC.
+                </p>
+              </div>
+              <div class="agent-features">
+                <div class="agent-feature">
+                  <div class="fi" data-icon="tool"></div>
+                  <div>
+                    <h4>Настоящие tool-calls</h4>
+                    <p>Калькулятор, время, fetch URL, личная память, артефакты и любые MCP-инструменты.</p>
+                  </div>
+                </div>
+                <div class="agent-feature">
+                  <div class="fi" data-icon="layers"></div>
+                  <div>
+                    <h4>Прозрачный таймлайн</h4>
+                    <p>Видно, что агент запросил, сколько это заняло и что вернул инструмент. Без магии.</p>
+                  </div>
+                </div>
+                <div class="agent-feature">
+                  <div class="fi" data-icon="shield"></div>
+                  <div>
+                    <h4>Allowlist вместо RCE</h4>
+                    <p>Через API нельзя запустить произвольную команду — только включить сервер из конфига.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="agent-demo reveal" aria-hidden="true">
+              <div class="ad-head">
+                <div class="ad-dots"><i></i><i></i><i></i></div>
+                <div class="ad-title">agent · grid-demo · session 4f2a</div>
+              </div>
+              <div class="ad-body">
+                <div class="ad-msg user">
+                  <div class="ad-avatar user">ВЫ</div>
+                  <div class="ad-bubble">Сравни два варианта и сохрани итог как артефакт</div>
+                </div>
+                <div class="ad-msg">
+                  <div class="ad-avatar bot">PG</div>
+                  <div class="ad-bubble" style="color: var(--muted)">Планирую: соберу факты, проверю числа, оформлю документ.</div>
+                </div>
+                <div class="ad-tools">
+                  <div class="ad-tool"><span data-icon="tool"></span> fetch_url <span class="ok"><span data-icon="check"></span> 412 ms</span></div>
+                  <div class="ad-tool"><span data-icon="tool"></span> calculate <span class="ok"><span data-icon="check"></span> 3 ms</span></div>
+                  <div class="ad-tool"><span data-icon="tool"></span> save_artifact <span class="ok"><span data-icon="check"></span> 6 ms</span></div>
+                </div>
+              </div>
+              <div class="ad-artifact"><span data-icon="layers"></span> comparison.md <span>артефакт · 4.2 КБ</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="wrap">
+        <section class="section" id="privacy" style="padding-top: 20px">
+          <div class="section-head">
+            <div class="section-tag"><span data-icon="shield"></span> приватность</div>
+            <h2>Анонимность — <em>дефолт, а не режим.</em></h2>
+            <p>
+              У каждого ПК свой криптографический ключ устройства. Сервер не знает, кто вы, и не смешивает
+              истории разных машин. Хотите — не сохраняйте чат вообще.
+            </p>
+          </div>
+          <div class="split">
+            <div class="panel-card reveal">
+              <h3>История — у каждого ПК своя</h3>
+              <p>Ключ устройства создаётся локально и хранится в браузере. По нему сервер отдаёт только ваши чаты.</p>
+              <ul class="check-list">
+                <li><span data-icon="check"></span><span><b>Без email, телефона и OAuth.</b> Имя «Аноним A1B2» можно изменить.</span></li>
+                <li><span data-icon="check"></span><span><b>Приватный режим.</b> Сообщения не пишутся на сервер — история живёт в localStorage.</span></li>
+                <li><span data-icon="check"></span><span><b>Экспорт и удаление.</b> Один JSON со всеми данными или полная очистка устройства.</span></li>
+              </ul>
+            </div>
+            <div class="panel-card reveal">
+              <h3>Вычисления — на вашем железе</h3>
+              <p>Parallax запускает модель локально или раскладывает слои по нодам. Облако не обязательно.</p>
+              <ul class="check-list">
+                <li><span data-icon="check"></span><span><b>OpenAI-совместимый контракт.</b> Работает с Qwen, GLM, Kimi, DeepSeek и другими.</span></li>
+                <li><span data-icon="check"></span><span><b>Инструменты под контролем.</b> Приватные адреса в fetch заблокированы, MCP — только из allowlist.</span></li>
+                <li><span data-icon="check"></span><span><b>Self-hosted.</b> Разверните сервер у себя одной командой <code>npm start</code>.</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="wrap">
+        <section class="section" style="padding-top: 20px">
+          <div class="cta reveal">
+            <div>
+              <h2>Приведите друга —<br /><em>получите 750 GC.</em></h2>
+              <p>
+                Друг получает 250 GC на старт. Вы — 750 GC, когда он впервые открывает чат. Кредиты не
+                выводятся деньгами, поэтому это честная механика роста, а не пирамида.
+              </p>
+            </div>
+            <div class="cta-actions">
+              <a class="btn btn-primary btn-lg" href="/app">Получить ссылку <span data-icon="arrow"></span></a>
+              <a class="btn btn-lg" href="/app?join=1"><span data-icon="bolt"></span> Сначала стать нодой</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="wrap">
+        <section class="section" style="padding-top: 20px">
+          <div class="section-head">
+            <div class="section-tag"><span data-icon="alert"></span> без маркетингового тумана</div>
+            <h2>Частые вопросы</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Нужна ли видеокарта NVIDIA? <span class="plus">+</span></summary>
+              <div class="answer">
+                Для реального инференса Parallax поддерживает NVIDIA (CUDA) и Apple Silicon (MLX), а на
+                Linux можно поднять кластер в Docker. Демо-нода и весь интерфейс работают даже без GPU —
+                начисления и телеметрия будут, но слои модели не загрузятся.
+              </div>
+            </details>
+            <details>
+              <summary>Кредиты — это деньги или инвестиция? <span class="plus">+</span></summary>
+              <div class="answer">
+                Нет. Grid Credits нельзя купить за фиат, продать или вывести. Это внутренний учёт
+                вычислений: кредиты начисляются за аптайм и приглашения и списываются за инференс. Мы
+                намеренно не строим токеномику на спекуляции.
+              </div>
+            </details>
+            <details>
+              <summary>Безопасно ли отдавать видеокарту в сеть? <span class="plus">+</span></summary>
+              <div class="answer">
+                Нода запускается как отдельный процесс Parallax и не получает доступ к вашим файлам.
+                MCP-серверы запускаются только из явного allowlist и с теми правами, которые вы им дали.
+                Команда <code>parallax join</code> использует P2P-соединение Lattica; сетевые порты можно
+                зафиксировать флагами.
+              </div>
+            </details>
+            <details>
+              <summary>Какие модели поддерживаются? <span class="plus">+</span></summary>
+              <div class="answer">
+                Qwen 3.5 / 3.6, GLM 5.x, Kimi K2 Thinking, DeepSeek V3.2, MiniMax M3, gpt-oss и другие
+                открытые модели. Лёгкие запускаются на одной GPU, тяжёлые раскладываются по нодам
+                pipeline-parallel. Список и подсказки по VRAM — в селекторе модели.
+              </div>
+            </details>
+            <details>
+              <summary>Что будет, если Parallax не установлен? <span class="plus">+</span></summary>
+              <div class="answer">
+                Grid не притворяется, что модель работает: включается демо-движок с плашкой «Demo», а
+                кнопка ноды запускает симулированную телеметрию. Инструменты и MCP при этом настоящие.
+                Как только планировщик поднимется на <code>PARALLAX_URL</code>, ответы начнёт генерировать
+                локальная модель.
+              </div>
+            </details>
+            <details>
+              <summary>Как проект собирается привлекать пользователей? <span class="plus">+</span></summary>
+              <div class="answer">
+                Реферальная программа, публичный лидерборд нод, open-source-ядро и партнёрства с
+                GPU-сообществами. Подробный план запуска и метрики лежат в <code>docs/GROWTH.md</code>.
+                Никаких фейковых счётчиков сети: статистика на этой странице — реальные данные сервера.
+              </div>
+            </details>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-inner">
+          <div>
+            <a class="brand" href="/"><img src="/assets/favicon.svg" alt="" width="26" height="26" /><span>PARALLAX <b>GRID</b></span></a>
+            <p>
+              Комьюнити-проект поверх Parallax. Не аффилирован с Gradient. Parallax — открытый движок
+              распределённого инференса, здесь он используется как вычислительный слой.
+            </p>
+          </div>
+          <div class="footer-links">
+            <a href="/app">Открыть чат</a>
+            <a href="/app?join=1">Стать нодой</a>
+            <a href="#economy">Экономика</a>
+            <a href="https://github.com/GradientHQ/parallax" target="_blank" rel="noopener">Parallax на GitHub</a>
+          </div>
+        </div>
+        <div class="footer-meta">
+          <span>© 2026 PARALLAX GRID · MIT · SELF-HOSTED</span>
+          <span id="footerStatus">engine: checking…</span>
+        </div>
+      </div>
+    </footer>
+
+    <div id="toasts" aria-live="polite"></div>
+    <script type="module" src="/landing.js"></script>
+  </body>
+</html>

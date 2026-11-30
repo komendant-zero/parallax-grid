@@ -1,0 +1,25 @@
+services:
+  grid:
+    build: .
+    image: parallax-grid:local
+    ports:
+      - "${GRID_PORT:-7777}:7777"
+    environment:
+      PORT: 7777
+      HOST: 0.0.0.0
+      DATA_DIR: /app/data
+      DEMO_MODE: "${DEMO_MODE:-true}"
+      PARALLAX_URL: "${PARALLAX_URL:-http://host.docker.internal:3001/v1}"
+      PARALLAX_MODEL: "${PARALLAX_MODEL:-Qwen/Qwen3.5-0.8B}"
+      PARALLAX_SCHEDULER: "${PARALLAX_SCHEDULER:-}"
+      PARALLAX_ALLOW_SPAWN: "${PARALLAX_ALLOW_SPAWN:-false}"
+      TRUST_PROXY: "${TRUST_PROXY:-false}"
+      WELCOME_CREDITS: "${WELCOME_CREDITS:-240}"
+      NODE_EARN_PER_MIN: "${NODE_EARN_PER_MIN:-3}"
+      NODE_DAILY_CAP: "${NODE_DAILY_CAP:-720}"
+      NODE_DISCOUNT: "${NODE_DISCOUNT:-0.05}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

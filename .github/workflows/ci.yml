@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Syntax check
+        run: |
+          node --check server/index.js
+          node --check server/agent.js
+          node --check server/inference.js
+          node --check server/mcp.js
+          node --check server/economy.js
+          node --check server/store.js
+          node --check web/app.js
+          node --check web/markdown.js
+      - name: Tests
+        run: npm test

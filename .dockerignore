@@ -1,0 +1,14 @@
+node_modules
+data
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+*.log
+coverage
+dist
+tmp
+test
+docs
+README.ru.md

@@ -1,0 +1,25 @@
+{
+  "name": "parallax-grid",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Parallax Grid — turn every PC's GPU into one open AI network. Agent chat, MCP, compute credits.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test",
+    "check": "node --check server/index.js && node --check server/agent.js && node --check server/inference.js && node --check server/mcp.js && node --check server/node.js && node --check server/economy.js && node --check server/store.js && node --check server/tools.js && node --check web/app.js && node --check web/markdown.js"
+  },
+  "keywords": [
+    "parallax",
+    "distributed-inference",
+    "llm",
+    "mcp",
+    "agents",
+    "gpu"
+  ]
+}

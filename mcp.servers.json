@@ -1,0 +1,20 @@
+{
+  "servers": [
+    {
+      "name": "grid-demo",
+      "label": "Grid Demo",
+      "description": "Локальный демо-MCP: кубики, хеши, подсчёт слов, статус моста.",
+      "command": "node",
+      "args": ["mcp/demo-server.js"],
+      "enabled": true
+    },
+    {
+      "name": "filesystem",
+      "label": "Filesystem",
+      "description": "Официальный MCP-сервер для чтения файлов. Выключен по умолчанию и требует npx.",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."],
+      "enabled": false
+    }
+  ]
+}
